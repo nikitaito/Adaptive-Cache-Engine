@@ -8,14 +8,16 @@
 struct Node {
     std::string key;
     std::string value; 
-    Node* prev = nullptr;
-    Node* next = nullptr;
+    Node* after = nullptr;
+    Node* before = nullptr;
 };
 
 class DoublyLinkedList {
     private:
-
+        Node * head = nullptr;
+        Node * tail = nullptr;
     public:
+        DoublyLinkedList();
 };
 
 #endif // doubly
