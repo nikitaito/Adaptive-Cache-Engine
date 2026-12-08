@@ -11,7 +11,10 @@ struct PutResult {
     std::optional<std::string> evictedKey;  
 };
 
-
+class ICache {
+    public:
+        virtual ~ICache() = default;
+};
 
 
 
