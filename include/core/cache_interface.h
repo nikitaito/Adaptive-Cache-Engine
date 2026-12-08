@@ -12,9 +12,16 @@ struct PutResult {
     std::optional<std::string> evictedKey;  
 };
 
+
 class ICache {
     public:
         virtual ~ICache() = default;
+        virtual Get get(const std::string& key) = 0;  
+        virtual PutResult put(const std::string& key, const std::string& value) = 0;
+        virtual bool remove(const std::string& key) = 0;  
+        virtual void clear() = 0;
+
+        
 };
 
 
