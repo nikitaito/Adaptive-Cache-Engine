@@ -1,10 +1,15 @@
-
 #ifndef Icache
 #define Icache
 #include <optional>
 #include <string>
 #include <vector>
 
+enum class Policy { FIFO, LRU, LFU };
+
+struct PutResult {
+    bool inserted;                         
+    std::optional<std::string> evictedKey;  
+};
 
 
 
