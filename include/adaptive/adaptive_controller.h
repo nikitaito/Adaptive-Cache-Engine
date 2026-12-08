@@ -4,8 +4,8 @@
 #include <cstddef>
 
 struct AdaptiveParams {
-    std::size_t window = 100;   
-    std::size_t interval = 25; 
+    std::size_t window = 100; //Default  
+    std::size_t interval = 25; //Default
 };
 
 class AdaptiveController {};   
