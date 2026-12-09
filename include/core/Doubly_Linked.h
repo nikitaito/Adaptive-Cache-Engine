@@ -21,9 +21,12 @@ class DoublyLinkedList {
         DoublyLinkedList();
         void PushFront(std::string , std::string);
         void PushBack(std::string , std::string);
-        Node * Front();
-        Node * Back();
+        Node * Front() const;
+        Node * Back() const;
+        void Delete(Node *);
         void clear();
+        std::size_t size() const;
+
 }; 
 
 #endif // doubly
