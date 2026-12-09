@@ -14,6 +14,7 @@ class CacheEngine
     private:
         
     public:
+        CacheEngine(std::size_t);
         void SetMode(Mode , std::optional<AdaptiveParams>);
  
        
