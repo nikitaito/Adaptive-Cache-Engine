@@ -23,6 +23,7 @@ class DoublyLinkedList {
         void PushBack(std::string , std::string);
         Node * PopFront();
         Node * PopBack();
+        void clear();
 }; 
 
 #endif // doubly
