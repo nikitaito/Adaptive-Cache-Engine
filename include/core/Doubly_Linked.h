@@ -21,8 +21,8 @@ class DoublyLinkedList {
         DoublyLinkedList();
         void PushFront(std::string , std::string);
         void PushBack(std::string , std::string);
-        Node * PopFront();
-        Node * PopBack();
+        Node * Front();
+        Node * Back();
         void clear();
 }; 
 
