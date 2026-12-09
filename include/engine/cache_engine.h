@@ -16,6 +16,12 @@ class CacheEngine
     public:
         CacheEngine(std::size_t);
         void SetMode(Mode , std::optional<AdaptiveParams>);
+
+        GetResult Get(std::string&);
+        PutResult Put(std::string&);
+        bool Remove(std::string&);
+        void Clear();
+
  
        
 };
