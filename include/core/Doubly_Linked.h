@@ -19,6 +19,10 @@ class DoublyLinkedList {
         std::size_t size = 0;
     public:
         DoublyLinkedList();
-};
+        void PushFront(std::string , std::string);
+        void PushBack(std::string , std::string);
+        Node * PopFront();
+        Node * PopBack();
+}; 
 
 #endif // doubly
