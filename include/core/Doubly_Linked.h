@@ -16,6 +16,7 @@ class DoublyLinkedList {
     private:
         Node * head = nullptr;
         Node * tail = nullptr;
+        std::size_t size = 0;
     public:
         DoublyLinkedList();
 };
