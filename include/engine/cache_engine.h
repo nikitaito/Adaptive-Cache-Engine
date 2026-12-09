@@ -24,8 +24,9 @@ class CacheEngine
         bool Remove(std::string&);
         void Clear();
 
- 
-       
+        Stats GetState() const;
+        std::size_t Capacity() const;
+        AdaptiveParams adaptiveParams() const;
 };
 
 
