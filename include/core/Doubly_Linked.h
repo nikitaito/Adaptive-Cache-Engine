@@ -18,7 +18,7 @@ class DoublyLinkedList {
         Node * tail = nullptr;
         std::size_t size = 0;
     public:
-        DoublyLinkedList();
+        DoublyLinkedList(std::size_t);
         void PushFront(std::string , std::string);
         void PushBack(std::string , std::string);
         Node * Front() const;
@@ -26,6 +26,7 @@ class DoublyLinkedList {
         void Delete(Node *);
         void clear();
         std::size_t size() const;
+        ~DoublyLinkedList();
 
 }; 
 
