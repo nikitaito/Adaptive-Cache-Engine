@@ -1,6 +1,6 @@
 #include <iostream> 
 #include "core/cache_interface.h"
-#include "core/stats.h"
+#include "core/state.h"
 #include "workload/workload.h"
 using namespace std;
 
