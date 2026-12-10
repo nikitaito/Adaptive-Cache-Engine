@@ -19,3 +19,13 @@ void DoublyLinkedList :: PushFront(string key , string value){
     head->after->before = n;
     head->after = n;
 }
+
+void DoublyLinkedList ::PushBack(string key , string value){
+    Node* n = new Node;
+    n->key = key;
+    n->value = value;
+    n->before = tail->before;
+    n->after = tail;
+    tail->before->after = n;
+    tail->before = n;
+}
