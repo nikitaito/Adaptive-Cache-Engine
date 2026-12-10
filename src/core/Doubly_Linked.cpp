@@ -33,3 +33,10 @@ void DoublyLinkedList ::PushBack(string key , string value){
 Node* DoublyLinkedList :: Front() const{
     return head->after;
 };
+
+Node* DoublyLinkedList :: Back() const{
+    return tail->before;
+};
+
+
+
