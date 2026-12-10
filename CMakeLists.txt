@@ -15,6 +15,7 @@ add_executable(cachesim src/main.cpp)
 target_link_libraries(cachesim cachelib)
 
 # Tests (Catch2)
+set(FETCHCONTENT_UPDATES_DISCONNECTED ON)
 include(FetchContent)
 FetchContent_Declare(Catch2
     GIT_REPOSITORY https://github.com/catchorg/Catch2.git
