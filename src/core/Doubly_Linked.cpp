@@ -39,4 +39,12 @@ Node* DoublyLinkedList :: Back() const{
 };
 
 
+void DoublyLinkedList :: erase_between(Node * before , Node * After){
+    Node * temp = before->after;
+    After->before = before;
+    before->after = After;
+    delete temp;
+};
+
+
 
