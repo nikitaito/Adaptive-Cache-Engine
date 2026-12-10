@@ -46,5 +46,12 @@ void DoublyLinkedList :: erase_between(Node * before , Node * After){
     delete temp;
 };
 
-
+void DoublyLinkedList :: Delete(Node * n){
+    Node * check = head;
+    while (check->after != tail){
+        check = check->after;
+        if(check == n)
+            erase_between(check->before , check->after);
+    }
+};
 
