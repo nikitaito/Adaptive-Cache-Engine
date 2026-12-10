@@ -29,3 +29,7 @@ void DoublyLinkedList ::PushBack(string key , string value){
     tail->before->after = n;
     tail->before = n;
 }
+
+Node* DoublyLinkedList :: Front() const{
+    return head->after;
+};
