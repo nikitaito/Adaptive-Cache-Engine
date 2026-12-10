@@ -16,9 +16,9 @@ class DoublyLinkedList {
     private:
         Node * head = nullptr;
         Node * tail = nullptr;
-        std::size_t size = 0;
+        std::size_t Size = 0;
     public:
-        DoublyLinkedList(std::size_t);
+        DoublyLinkedList();
         void PushFront(std::string , std::string);
         void PushBack(std::string , std::string);
         Node * Front() const;
