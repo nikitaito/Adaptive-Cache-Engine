@@ -79,6 +79,18 @@ DoublyLinkedList::~DoublyLinkedList(){
     tail = nullptr; 
 }
 
+void DoublyLinkedList::moveToFront(Node* n) {
+    if (head->after == n) return;      
+
+    n->before->after = n->after;
+    n->after->before = n->before;
+
+    n->before = head;
+    n->after = head->after;
+    head->after->before = n;
+    head->after = n;
+}
+
 
 
 

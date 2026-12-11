@@ -23,6 +23,7 @@ class DoublyLinkedList {
         Node* PushBack(std::string, std::string);
         Node * Front() const;
         Node * Back() const;
+        void moveToFront(Node* n);
         void Delete(Node *);
         void clear();
         std::size_t size() const;
