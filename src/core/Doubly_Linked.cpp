@@ -60,6 +60,7 @@ void DoublyLinkedList::clear() {
 
     head->after = tail;
     tail->before = head;
+    Size = 0;
 }
 
 size_t DoublyLinkedList::size() const{
