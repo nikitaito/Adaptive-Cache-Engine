@@ -53,4 +53,18 @@ void LRU::clear() {
     index.clear();
 };
 
+size_t LRU::size() const{
+    return list.size();
+};
+
+size_t LRU::capacity() const{
+    return cap;
+};
+
+Policy LRU::policy() const {
+    return Policy::LRU;
+};
+
+
+
 
