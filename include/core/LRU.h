@@ -11,7 +11,7 @@ class LRU : public ICache
 {
     private:
         std::unordered_map<std::string , Node*> index;
-        DoublyLinkedList lists;
+        DoublyLinkedList list;
         std::size_t cap;
     public:
         LRU(std::size_t);
