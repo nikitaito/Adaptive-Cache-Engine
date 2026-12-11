@@ -48,6 +48,9 @@ bool LRU::remove(const std::string& key) {
     return true;
 }
 
-
+void LRU::clear() {
+    list.clear();
+    index.clear();
+};
 
 
