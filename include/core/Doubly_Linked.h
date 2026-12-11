@@ -19,8 +19,8 @@ class DoublyLinkedList {
         std::size_t Size = 0;
     public:
         DoublyLinkedList();
-        void PushFront(std::string , std::string);
-        void PushBack(std::string , std::string);
+        Node* PushFront(std::string, std::string);
+        Node* PushBack(std::string, std::string);
         Node * Front() const;
         Node * Back() const;
         void Delete(Node *);

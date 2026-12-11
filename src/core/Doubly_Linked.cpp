@@ -10,7 +10,7 @@ DoublyLinkedList :: DoublyLinkedList(){
     tail->before = head;
 };
 
-void DoublyLinkedList :: PushFront(string key , string value){
+Node* DoublyLinkedList :: PushFront(string key , string value){
     Node* n = new Node;
     n->key = key;
     n->value = value;
@@ -19,9 +19,10 @@ void DoublyLinkedList :: PushFront(string key , string value){
     head->after->before = n;
     head->after = n;
     ++Size;
+    return n;
 }
 
-void DoublyLinkedList ::PushBack(string key , string value){
+Node* DoublyLinkedList ::PushBack(string key , string value){
     Node* n = new Node;
     n->key = key;
     n->value = value;
@@ -30,6 +31,7 @@ void DoublyLinkedList ::PushBack(string key , string value){
     tail->before->after = n;
     tail->before = n;
     ++Size;
+    return n;
 }
 
 Node* DoublyLinkedList::Front() const {
