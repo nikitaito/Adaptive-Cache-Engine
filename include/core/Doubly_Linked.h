@@ -17,7 +17,6 @@ class DoublyLinkedList {
         Node * head = nullptr;
         Node * tail = nullptr;
         std::size_t Size = 0;
-        void erase_between(Node * before , Node * After);
     public:
         DoublyLinkedList();
         void PushFront(std::string , std::string);
