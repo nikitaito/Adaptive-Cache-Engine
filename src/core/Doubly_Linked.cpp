@@ -53,6 +53,19 @@ void DoublyLinkedList::Delete(Node* n) {
     --Size;
 }
 
+void DoublyLinkedList::clear() {
+    Node* current = head->after;
+
+    while (current != tail) {
+        Node* temp = current;
+        current = current->after;
+        delete temp;
+    }
+
+    head->after = tail;
+    tail->before = head;
+}
+
 size_t DoublyLinkedList::size() const{
     return Size;
 }
