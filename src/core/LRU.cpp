@@ -6,3 +6,13 @@ LRU :: LRU(size_t s) {
 };
 
 
+GetResult LRU :: get(const std::string& key) {
+    if (index.find(key) == index.end())
+        return GetResult{Get::Miss , nullopt};
+
+    list.moveToFront(index[key]);
+    return GetResult{Get :: HIT , index[key]->value};
+};
+
+
+
