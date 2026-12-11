@@ -38,5 +38,16 @@ PutResult LRU::put(const std::string& key, const std::string& value) {
     return PutResult{true, evicted};
 };
 
+bool LRU::remove(const std::string& key) {
+    if(index.find(key) == index.end())
+        return false;
+
+    Node * n = index[key];
+    list.Delete(n);
+    index.erase(key);
+    return true;
+}
+
+
 
 
