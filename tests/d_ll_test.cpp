@@ -28,3 +28,16 @@ TEST_CASE("erase middle node") {
     REQUIRE(list.Front()->key == "A");
     REQUIRE(list.Back()->key == "C");
 }
+
+TEST_CASE("moveToFront last node") {
+    DoublyLinkedList list;
+    list.PushBack("A", "1");
+    list.PushBack("B", "2");
+    Node* c = list.PushBack("C", "3");
+
+    list.moveToFront(c);
+
+    REQUIRE(list.size() == 3);
+    REQUIRE(list.Front()->key == "C");
+    REQUIRE(list.Back()->key == "B");
+}
