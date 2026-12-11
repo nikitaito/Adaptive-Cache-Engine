@@ -65,6 +65,16 @@ Policy LRU::policy() const {
     return Policy::LRU;
 };
 
+vector<pair<string , string>> LRU::snapshot() const{
+    vector<pair<string, string>> result;
+    result.reserve(list.size());
 
+    Node* n = list.Back();
+    for (size_t i = 0; i < list.size(); ++i) {
+        result.emplace_back(n->key, n->value);
+        n = n->before;
+    }
+    return result;
+}
 
 
