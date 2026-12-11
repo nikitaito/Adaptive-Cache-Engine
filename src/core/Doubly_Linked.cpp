@@ -53,4 +53,8 @@ void DoublyLinkedList::Delete(Node* n) {
     --Size;
 }
 
+size_t DoublyLinkedList::size() const{
+    return Size;
+}
+
 
