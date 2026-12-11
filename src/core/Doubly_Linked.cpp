@@ -57,4 +57,19 @@ size_t DoublyLinkedList::size() const{
     return Size;
 }
 
+DoublyLinkedList::~DoublyLinkedList(){
+    Node* current = head;
+
+    while (current != nullptr) {
+        Node* temp = current;
+        current = current->after;
+        delete temp;
+    }
+
+    head = nullptr;
+    tail = nullptr; 
+}
+
+
+
 
