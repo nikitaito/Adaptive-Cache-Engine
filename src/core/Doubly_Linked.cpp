@@ -18,6 +18,7 @@ void DoublyLinkedList :: PushFront(string key , string value){
     n->before = head;
     head->after->before = n;
     head->after = n;
+    ++Size;
 }
 
 void DoublyLinkedList ::PushBack(string key , string value){
@@ -28,23 +29,16 @@ void DoublyLinkedList ::PushBack(string key , string value){
     n->after = tail;
     tail->before->after = n;
     tail->before = n;
+    ++Size;
 }
 
-Node* DoublyLinkedList :: Front() const{
-    return head->after;
-};
+Node* DoublyLinkedList::Front() const {
+    return head->after == tail ? nullptr : head->after;
+}
 
-Node* DoublyLinkedList :: Back() const{
-    return tail->before;
-};
-
-
-void DoublyLinkedList :: erase_between(Node * before , Node * After){
-    Node * temp = before->after;
-    After->before = before;
-    before->after = After;
-    delete temp;
-};
+Node* DoublyLinkedList::Back() const {
+    return tail->before == head ? nullptr : tail->before;
+}
 
 void DoublyLinkedList::Delete(Node* n) {
     n->before->after = n->after;
