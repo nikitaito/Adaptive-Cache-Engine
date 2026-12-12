@@ -13,4 +13,25 @@ GetResult FIFO :: get(const std::string& key) {
     return GetResult{Get :: HIT , index[key]->value};
 };
 
+PutResult FIFO::put(const std::string& key, const std::string& value) {
+    // case 1: 
+    auto it = index.find(key);
+    if (it != index.end()) {
+        it->second->value = value;
+        return PutResult{false, std::nullopt};
+    }
 
+    // case 2: 
+    std::optional<std::string> evicted;
+    if (list.size() == cap) {
+        Node* last = list.Back();
+        evicted = last->key;
+        index.erase(last->key);
+        list.Delete(last);
+    }
+
+    // case 3: 
+    Node* n = list.PushFront(key, value);   
+    index[key] = n;
+    return PutResult{true, evicted};
+};
