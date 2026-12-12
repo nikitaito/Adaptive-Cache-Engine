@@ -35,3 +35,13 @@ PutResult FIFO::put(const std::string& key, const std::string& value) {
     index[key] = n;
     return PutResult{true, evicted};
 };
+
+bool FIFO::remove(const std::string& key) {
+    if(index.find(key) == index.end())
+        return false;
+
+    Node * n = index[key];
+    list.Delete(n);
+    index.erase(key);
+    return true;
+}
