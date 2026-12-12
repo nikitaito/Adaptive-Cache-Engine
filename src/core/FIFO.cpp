@@ -45,3 +45,21 @@ bool FIFO::remove(const std::string& key) {
     index.erase(key);
     return true;
 }
+
+
+void FIFO::clear() {
+    list.clear();
+    index.clear();
+};
+
+size_t FIFO::size() const{
+    return list.size();
+};
+
+size_t FIFO::capacity() const{
+    return cap;
+};
+
+Policy FIFO::policy() const {
+    return Policy::FIFO;
+};
