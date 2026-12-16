@@ -7,3 +7,14 @@ RingBuffer::RingBuffer(std::size_t capacity) : data(capacity) {
         throw std::invalid_argument("RingBuffer capacity must be > 0");
     }
 }
+
+void RingBuffer::push(std::string value) {
+    if (count < data.size()) {
+        data[(start + count) % data.size()] = value;
+        ++count;
+    } 
+    else {
+        data[start] = value;
+        start = (start + 1) % data.size();
+    }
+}
