@@ -9,13 +9,12 @@ RingBuffer::RingBuffer(std::size_t capacity) : data(capacity) {
     }
 }
 
-void RingBuffer::push(std::string value) {
+void RingBuffer::push(const std::string& value) {
     if (count < data.size()) {
         data[(start + count) % data.size()] = value;
         ++count;
-    } 
-    else {
-        data[start] = value;
+    } else {
+        data[start] = value;                    
         start = (start + 1) % data.size();
     }
 }
@@ -28,15 +27,11 @@ std::size_t RingBuffer::capacity() const{
     return data.size();
 }
 
-string RingBuffer::at(size_t index) const{
-    if(index >= count)
-        throw out_of_range("RingBuffer index is out of range!");
-
-    size_t i = start + index;
-    if (index >= data.size()) {
-        index -= data.size();
+const std::string& RingBuffer::at(std::size_t index) const {
+    if (index >= count) {
+        throw std::out_of_range("RingBuffer index is out of range!");
     }
-    return data[i];
+    return data[(start + index) % data.size()];
 }
 
 void RingBuffer::clear() {
