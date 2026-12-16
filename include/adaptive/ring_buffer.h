@@ -12,8 +12,9 @@ class RingBuffer{
     public:
         RingBuffer(std::size_t);
         void push(std :: string);
-        std::string pop();
-        std::string at();
+        std::size_t size() const;
+        std::size_t capacity() const;
+        std::string at(std::size_t) const; 
         void clear();
 };
 
