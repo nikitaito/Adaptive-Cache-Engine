@@ -39,4 +39,10 @@ string RingBuffer::at(size_t index) const{
     return data[i];
 }
 
+void RingBuffer::clear() {
+    start = 0;
+    count = 0;
+}
+
+
 
