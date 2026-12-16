@@ -1,6 +1,7 @@
 #include "adaptive/ring_buffer.h"
-
 #include <stdexcept>
+
+using namespace std;
 
 RingBuffer::RingBuffer(std::size_t capacity) : data(capacity) {
     if (capacity == 0) {
@@ -27,6 +28,15 @@ std::size_t RingBuffer::capacity() const{
     return data.size();
 }
 
+string RingBuffer::at(size_t index) const{
+    if(index >= count)
+        throw out_of_range("RingBuffer index is out of range!");
 
+    size_t i = start + index;
+    if (index >= data.size()) {
+        index -= data.size();
+    }
+    return data[i];
+}
 
 
