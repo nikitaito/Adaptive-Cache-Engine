@@ -6,8 +6,9 @@
 
 class Ring_buffer{
     private:
-        std::size_t cap;
-        std::vector<std :: string> Arr;
+        std::size_t start;
+        std::size_t count;
+        std::vector<std::string> data;
     public:
         Ring_buffer(std::size_t);
         void push(std :: string);
