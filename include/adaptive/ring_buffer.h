@@ -4,13 +4,13 @@
 #include <cstddef>
 #include <vector>
 
-class Ring_buffer{
+class RingBuffer{
     private:
         std::size_t start;
         std::size_t count;
         std::vector<std::string> data;
     public:
-        Ring_buffer(std::size_t);
+        RingBuffer(std::size_t);
         void push(std :: string);
         std::string pop();
         std::string at();
