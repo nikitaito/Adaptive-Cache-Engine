@@ -18,3 +18,11 @@ void RingBuffer::push(std::string value) {
         start = (start + 1) % data.size();
     }
 }
+
+std::size_t RingBuffer::size() const{
+    return count;
+}
+
+
+
+
