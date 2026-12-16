@@ -23,6 +23,10 @@ std::size_t RingBuffer::size() const{
     return count;
 }
 
+std::size_t RingBuffer::capacity() const{
+    return data.size();
+}
+
 
 
 
