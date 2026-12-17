@@ -1,11 +1,15 @@
-#include <iostream> 
-#include "core/cache_interface.h"
-#include "core/state.h"
-#include "workload/workload.h"
-using namespace std;
+#include <iostream>
+#include <string>
 
-int main(){
+#include "cli/repl.h"
 
+int main(int argc, char* argv[]) {
+    bool prompt = true;
+    for (int i = 1; i < argc; ++i) {
+        if (std::string(argv[i]) == "--no-prompt") prompt = false;   
+    }
 
+    Repl repl;
+    repl.Run(std::cin, std::cout, prompt);
     return 0;
 }
