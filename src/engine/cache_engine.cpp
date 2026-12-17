@@ -21,5 +21,12 @@ CacheEngine::CacheEngine(size_t capacity) : cap(capacity) {
     active_cache = makeCache(Policy::FIFO, cap);
 }
 
-
+void CacheEngine::SwitchPolicy(Policy next) {
+    auto entries = active_cache->snapshot();
+    auto fresh = makeCache(next, cap);
+    for (const auto& entry : entries) {
+        fresh->put(entry.first, entry.second);
+    }
+    active_cache = move(fresh);
+}
 
