@@ -39,10 +39,14 @@ void CacheEngine::SetMode(Mode m, optional<AdaptiveParams> p) {
         mode = Mode::ADAPTIVE;
         return;
     }
-    controller.reset();             // leaving ADAPTIVE drops the controller
+    controller.reset();            
     Policy target = (m == Mode::FIFO) ? Policy::FIFO : Policy::LRU;
     if (active_cache->policy() != target) {
-        SwitchPolicy(target);       // a manual switch is not counted in stats.switches
+        SwitchPolicy(target);      
     }
     mode = m;
+}
+
+Mode CacheEngine::GetMode() const {
+    return mode;
 }
