@@ -36,3 +36,10 @@ string pickKey(Rng& rng, const string& prefix, size_t setSize, uint64_t percent,
 
 Rng::Rng(uint64_t seed) : engine(seed) {}
 
+uint64_t Rng::Next(uint64_t n) {
+    if (n == 0) {
+        throw invalid_argument("Rng::Next: n must be > 0");
+    }
+    return engine() % n;
+}
+
