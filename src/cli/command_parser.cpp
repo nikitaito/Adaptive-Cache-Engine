@@ -134,3 +134,79 @@ ParseResult oneKey(CommandType type, const string& name, const vector<string>& a
     return success(c);
 }
 /////////////////////////////////////
+
+ParseResult CommandParser::Parse(const string& line) {
+    size_t pos = 0;
+    string word;
+    if (!nextToken(line, pos, word)) {
+        return success(Command{});                    
+    }
+    string name = toUpper(word);
+
+    
+    if (name == "PUT") {
+        string key;
+        if (!nextToken(line, pos, key)) return fail("usage: PUT <key> <value>");
+        string value = restOfLine(line, pos);
+        if (value.empty()) return fail("usage: PUT <key> <value>");
+
+        Command c;
+        c.type = CommandType::PUT;
+        c.key = key;
+        c.value = value;
+        return success(c);
+    }
+
+    vector<string> args;
+    string token;
+    while (nextToken(line, pos, token)) args.push_back(token);
+
+    if (name == "CREATE") {
+        if (args.size() != 1) return fail("usage: CREATE <capacity>");
+        Command c;
+        c.type = CommandType::CREATE;
+        if (!parsePositive(args[0], c.capacity)) {
+            return fail("capacity must be a positive integer (got '" + args[0] + "')");
+        }
+        return success(c);
+    }
+    if (name == "GET")     
+        return oneKey(CommandType::GET, name, args);
+    
+    if (name == "REMOVE")  
+        return oneKey(CommandType::REMOVE, name, args);
+    
+    if (name == "DISPLAY") 
+        return noArguments(CommandType::DISPLAY, name, args);
+    
+    if (name == "STATS")   
+        return noArguments(CommandType::STATS, name, args);
+    
+    if (name == "CLEAR")   
+        return noArguments(CommandType::CLEAR, name, args);
+    
+    if (name == "EXIT")    
+        return noArguments(CommandType::EXIT, name, args);
+    
+    if (name == "MODE")    
+        return parseMode(args);
+    
+    if (name == "SEED") {
+        if (args.size() != 1) return fail("usage: SEED <value>");
+        Command c;
+        c.type = CommandType::SEED;
+        if (!parseUnsigned(args[0], c.seed)) {
+            return fail("seed must be a non-negative integer (got '" + args[0] + "')");
+        }
+        return success(c);
+    }
+
+    if (name == "REPLAY")  
+        return parseWorkloadCommand(CommandType::REPLAY, name, args);
+
+    if (name == "COMPARE") 
+        return parseWorkloadCommand(CommandType::COMPARE, name, args);
+
+    return fail("unknown command '" + word + "' (valid: CREATE, PUT, GET, REMOVE, DISPLAY, STATS, "
+                "MODE, CLEAR, SEED, REPLAY, COMPARE, EXIT)");
+}
