@@ -12,8 +12,12 @@ enum class Mode {FIFO , LRU , ADAPTIVE};
 class CacheEngine
 {
     private:
-               
-
+        std::size_t cap;
+        Mode mode = Mode::FIFO;
+        std::unique_ptr<ICache> active_cache;
+        std::unique_ptr<AdaptiveController> controller;
+        Stats stats;
+        AdaptiveParams ADP_params;
     public:
 };
 
