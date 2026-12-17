@@ -2,9 +2,9 @@
 #define ADAPTIVE_CONTROLLER_HPP
 
 #include <cstddef>
-#include "include/adaptive/ring_buffer.h"
-#include "include/core/FIFO.h"
-#include "include/core/LRU.h"
+#include "adaptive/ring_buffer.h"
+#include "core/FIFO.h"
+#include "core/LRU.h"
 #include <string>
 
 struct AdaptiveParams {
