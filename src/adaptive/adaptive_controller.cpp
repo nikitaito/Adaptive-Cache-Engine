@@ -62,3 +62,10 @@ Policy AdaptiveController::Evaluate() {
     return current;
 }
 
+void AdaptiveController::reset(){
+    window.clear();
+    Fifo.clear();
+    Lru.clear();
+    getsSeen = 0;
+    current = initial;
+}
