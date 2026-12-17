@@ -27,6 +27,7 @@ class CacheEngine
         GetResult Get(const std::string&);
         PutResult Put(const std::string&, const std::string&);
         bool Remove(const std::string&);
+        void Clear(); 
         
 };
 
