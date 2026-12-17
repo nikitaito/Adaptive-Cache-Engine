@@ -4,6 +4,8 @@
 #include "adaptive/adaptive_controller.h"
 #include "core/cache_interface.h"
 #include "core/state.h"
+#include "core/FIFO.h"
+#include "core/LRU.h"
 
 #include <optional>
 
