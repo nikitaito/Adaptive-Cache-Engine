@@ -14,8 +14,8 @@ struct AdaptiveParams {
 class AdaptiveController {
     private:
         RingBuffer window;          // last W GET keys (oldest -> newest)
-        FIFO shadowFifo;
-        LRU shadowLru;
+        FIFO Fifo;
+        LRU Lru;
         AdaptiveParams params;
         std::size_t getsSeen = 0; 
  
