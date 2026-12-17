@@ -32,6 +32,7 @@ class CacheEngine
         Stats GetState() const;
         std::size_t Capacity() const;
         std::size_t Size() const;
+        AdaptiveParams adaptive_params() const;
 
         
 };
