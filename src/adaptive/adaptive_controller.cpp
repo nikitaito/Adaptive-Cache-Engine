@@ -19,7 +19,9 @@ void AdaptiveController::ReceiveGet(const string value){
     ++getsSeen;
 }
 
-
+size_t AdaptiveController::GetReceived() const{
+    return getsSeen;
+}
 
 
 
