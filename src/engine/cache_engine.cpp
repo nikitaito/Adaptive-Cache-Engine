@@ -27,7 +27,7 @@ void CacheEngine::SwitchPolicy(Policy next) {
     for (const auto& entry : entries) {
         fresh->put(entry.first, entry.second);
     }
-    active_cache = move(fresh);
+    active_cache = std::move(fresh);
 }
 
 void CacheEngine::SetMode(Mode m, optional<AdaptiveParams> p) {
@@ -35,7 +35,7 @@ void CacheEngine::SetMode(Mode m, optional<AdaptiveParams> p) {
         AdaptiveParams newParams = p.value_or(ADP_params);
         auto fresh = make_unique<AdaptiveController>(cap, newParams, active_cache->policy());
         ADP_params = newParams;
-        controller = move(fresh);   
+        controller = std::move(fresh);   
         mode = Mode::ADAPTIVE;
         return;
     }
