@@ -14,4 +14,12 @@ static unique_ptr<ICache> makeCache(Policy policy, size_t capacity) {
     }
 }
 
+CacheEngine::CacheEngine(size_t capacity) : cap(capacity) {
+    if (capacity == 0) {
+        throw invalid_argument("CacheEngine: capacity must be > 0");
+    }
+    active_cache = makeCache(Policy::FIFO, cap);
+}
+
+
 
