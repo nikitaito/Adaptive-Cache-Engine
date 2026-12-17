@@ -37,4 +37,38 @@ optional<double> RunResult::HitRate() const {
     return 100.0 * static_cast<double>(hits) / static_cast<double>(total);
 }
 
+RunResult RunWorkload(CacheEngine& engine, const Workload& w, const string& name) {
+    Stats before = engine.GetState();
+
+    for (const Op& op : w) {
+        switch (op.type) {
+            case OpType::GET:
+                if (engine.Get(op.key).get_status != Get::HIT) {
+                    engine.Put(op.key, "v" + op.key);        
+                }
+                break;
+            case OpType::PUT:
+                engine.Put(op.key, op.value);
+                break;
+            case OpType::REMOVE:
+                engine.Remove(op.key);
+                break;
+        }
+    }
+
+    Stats after = engine.GetState();
+
+    RunResult r;
+    r.workload = name;
+    r.policy = modeName(engine.GetMode());
+    r.hits = after.hits - before.hits;
+    r.misses = after.misses - before.misses;
+    r.requests = r.hits + r.misses;
+    r.evictions = after.evictions - before.evictions;
+    if (engine.GetMode() == Mode::ADAPTIVE) {
+        r.switches = after.switches - before.switches;
+    }
+    return r;
+}
+
 
