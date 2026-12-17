@@ -43,3 +43,6 @@ uint64_t Rng::Next(uint64_t n) {
     return engine() % n;
 }
 
+size_t HotSetSize(size_t capacity) {
+    return (3 * capacity + 3) / 4;  
+}
