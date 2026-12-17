@@ -71,4 +71,21 @@ RunResult RunWorkload(CacheEngine& engine, const Workload& w, const string& name
     return r;
 }
 
+vector<RunResult> Compare(const Workload& w, size_t capacity, AdaptiveParams params, const string& name) {
+    vector<RunResult> rows;
+
+    CacheEngine fifo(capacity);                     
+    rows.push_back(RunWorkload(fifo, w, name));
+
+    CacheEngine lru(capacity);
+    lru.SetMode(Mode::LRU);
+    rows.push_back(RunWorkload(lru, w, name));
+
+    CacheEngine adaptive(capacity);
+    adaptive.SetMode(Mode::ADAPTIVE, params);       
+    rows.push_back(RunWorkload(adaptive, w, name));
+
+    return rows;
+}
+
 
