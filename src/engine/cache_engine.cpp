@@ -84,7 +84,12 @@ bool CacheEngine::Remove(const string& key) {
 }
 
 void CacheEngine::Clear() {
-    active->clear();
+    active_cache->clear();
 }
+
+Stats CacheEngine::GetState() const {
+    return stats;
+}
+
 
 
