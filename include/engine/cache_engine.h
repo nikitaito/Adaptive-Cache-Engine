@@ -20,6 +20,8 @@ class CacheEngine
         AdaptiveParams ADP_params;
     public:
         CacheEngine(std::size_t);
+        void SetMode(Mode, std::optional<AdaptiveParams> = std::nullopt);
+        
 };
 
 
