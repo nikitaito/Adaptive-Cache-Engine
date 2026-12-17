@@ -20,6 +20,7 @@ class AdaptiveController {
         AdaptiveParams params;
         std::size_t getsSeen = 0; 
         Policy initial;
+        Policy current; 
  
     public:
         AdaptiveController(std::size_t capacity, AdaptiveParams p, Policy = Policy::FIFO);
