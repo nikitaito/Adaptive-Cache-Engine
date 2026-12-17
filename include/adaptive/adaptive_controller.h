@@ -19,9 +19,10 @@ class AdaptiveController {
         LRU Lru;
         AdaptiveParams params;
         std::size_t getsSeen = 0; 
+        Policy initial;
  
     public:
-        AdaptiveController(std::size_t , AdaptiveParams = AdaptiveParams{});
+        AdaptiveController(std::size_t capacity, AdaptiveParams p, Policy = Policy::FIFO);
         void ReceiveGet(const std::string );
         std::size_t GetReceived() const;
         std::size_t WindowSize() const; 
