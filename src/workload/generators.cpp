@@ -4,3 +4,33 @@
 #include <stdexcept>
 
 using namespace std;
+
+namespace {
+
+const uint64_t HOT_PERCENT = 80;      
+const uint64_t NOISE_PERCENT = 10;   
+const size_t COLD_POOL_FACTOR = 10;   
+
+void checkCapacity(size_t capacity) {
+    if (capacity == 0) {
+        throw invalid_argument("generator: capacity must be > 0");
+    }
+}
+
+Op getOp(const string& key) {
+    return Op{OpType::GET, key, ""};
+}
+
+string numbered(const string& prefix, uint64_t index) {
+    return prefix + to_string(index);
+}
+
+string pickKey(Rng& rng, const string& prefix, size_t setSize, uint64_t percent, size_t coldPool) {
+    if (rng.Next(100) < percent) {
+        return numbered(prefix, rng.Next(setSize) + 1);
+    }
+    return numbered("C", rng.Next(coldPool) + 1);
+}
+
+} 
+
