@@ -5,6 +5,7 @@
 #include "include/adaptive/ring_buffer.h"
 #include "include/core/FIFO.h"
 #include "include/core/LRU.h"
+#include <string>
 
 struct AdaptiveParams {
     std::size_t window = 100; //Default  
@@ -13,7 +14,7 @@ struct AdaptiveParams {
 
 class AdaptiveController {
     private:
-        RingBuffer window;          // last W GET keys (oldest -> newest)
+        RingBuffer window;         
         FIFO Fifo;
         LRU Lru;
         AdaptiveParams params;
@@ -21,7 +22,8 @@ class AdaptiveController {
  
     public:
         AdaptiveController(std::size_t , AdaptiveParams = AdaptiveParams{});
-        
+        void ReceiveGet(const std::string );
+
 }; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
