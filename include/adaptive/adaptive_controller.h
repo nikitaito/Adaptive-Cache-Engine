@@ -20,6 +20,7 @@ class AdaptiveController {
         std::size_t getsSeen = 0; 
  
     public:
+        AdaptiveController(std::size_t , AdaptiveParams = AdaptiveParams{});
         
 }; 
 
