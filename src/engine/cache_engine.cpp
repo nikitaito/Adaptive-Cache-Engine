@@ -78,3 +78,7 @@ PutResult CacheEngine::Put(const string& key, const string& value) {
     if (result.evictedKey.has_value()) ++stats.evictions;
     return result;
 }
+
+bool CacheEngine::Remove(const string& key) {
+    return active_cache->remove(key);
+}
