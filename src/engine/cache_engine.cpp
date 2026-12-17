@@ -30,3 +30,19 @@ void CacheEngine::SwitchPolicy(Policy next) {
     active_cache = move(fresh);
 }
 
+void CacheEngine::SetMode(Mode m, optional<AdaptiveParams> p) {
+    if (m == Mode::ADAPTIVE) {
+        AdaptiveParams newParams = p.value_or(ADP_params);
+        auto fresh = make_unique<AdaptiveController>(cap, newParams, active_cache->policy());
+        ADP_params = newParams;
+        controller = move(fresh);   
+        mode = Mode::ADAPTIVE;
+        return;
+    }
+    controller.reset();             // leaving ADAPTIVE drops the controller
+    Policy target = (m == Mode::FIFO) ? Policy::FIFO : Policy::LRU;
+    if (active_cache->policy() != target) {
+        SwitchPolicy(target);       // a manual switch is not counted in stats.switches
+    }
+    mode = m;
+}
