@@ -70,3 +70,25 @@ Workload MakeScan(const GenParams& p) {
     }
     return w;
 }
+
+Workload MakeScanWithHotSet(const GenParams& p) {
+    checkCapacity(p.capacity);
+    size_t hot = HotSetSize(p.capacity);
+    if (p.length <= 3 * hot) {
+        throw invalid_argument("MakeScanWithHotSet: length must be > 3 * hot set size");
+    }
+    size_t scanLength = p.length - 3 * hot;
+
+    Workload w;
+    w.reserve(p.length);
+    for (int round = 0; round < 2; ++round) {          
+        for (size_t i = 1; i <= hot; ++i) w.push_back(getOp(numbered("H", i)));
+    }
+    for (size_t i = 1; i <= scanLength; ++i) {          
+        w.push_back(getOp(to_string(i)));
+    }
+    for (size_t i = 1; i <= hot; ++i) {                  
+        w.push_back(getOp(numbered("H", i)));
+    }
+    return w;
+}
