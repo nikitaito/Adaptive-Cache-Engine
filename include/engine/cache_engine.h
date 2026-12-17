@@ -25,6 +25,8 @@ class CacheEngine
         Policy GetPolicy() const; 
 
         GetResult Get(const std::string&);
+        PutResult Put(const std::string&, const std::string&);
+
         
 };
 
