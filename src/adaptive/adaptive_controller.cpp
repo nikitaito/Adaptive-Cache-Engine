@@ -13,3 +13,14 @@ AdaptiveController::AdaptiveController(size_t capacity, AdaptiveParams p, Policy
         throw invalid_argument("AdaptiveController interval must be > 0");
     }
 }
+
+void AdaptiveController::ReceiveGet(const string value){
+    window.push(value);
+    ++getsSeen;
+}
+
+
+
+
+
+
