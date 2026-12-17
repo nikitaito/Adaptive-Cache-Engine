@@ -27,5 +27,8 @@ size_t AdaptiveController::WindowSize() const {
     return window.size(); 
 }
 
+AdaptiveParams AdaptiveController::GetParams() const { 
+    return params; 
+}
 
 
