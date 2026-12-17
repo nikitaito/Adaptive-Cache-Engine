@@ -30,6 +30,8 @@ class CacheEngine
         void Clear(); 
 
         Stats GetState() const;
+        std::size_t Capacity() const;
+
         
 };
 
