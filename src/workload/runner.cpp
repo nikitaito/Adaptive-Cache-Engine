@@ -88,4 +88,50 @@ vector<RunResult> Compare(const Workload& w, size_t capacity, AdaptiveParams par
     return rows;
 }
 
+string FormatResults(const vector<RunResult>& rows) {
+    const vector<string> header = {"Workload", "Policy", "Requests", "Hits", "Misses","Hit rate", "Evictions", "Switches"};
 
+    vector<vector<string>> cells;
+    for (const RunResult& r : rows) {
+        cells.push_back({
+            r.workload.empty() ? "-" : r.workload,
+            r.policy,
+            to_string(r.requests),
+            to_string(r.hits),
+            to_string(r.misses),
+            hitRateText(r),
+            to_string(r.evictions),
+            r.switches.has_value() ? to_string(*r.switches) : "N/A"
+        });
+    }
+
+    vector<size_t> width;
+    for (const string& h : header) width.push_back(h.size());
+    for (const auto& row : cells) {
+        for (size_t i = 0; i < row.size(); ++i) {
+            if (row[i].size() > width[i]) width[i] = row[i].size();
+        }
+    }
+
+    const size_t last = header.size() - 1;
+    ostringstream out;
+
+    auto line = [&](const vector<string>& row) {
+        for (size_t i = 0; i < row.size(); ++i) {
+            if (i > 0) out << " | ";
+            out << (i == last ? row[i] : pad(row[i], width[i]));
+        }
+        out << "\n";
+    };
+
+    line(header);
+    for (size_t i = 0; i < header.size(); ++i) {
+        if (i > 0) out << "+";
+        size_t dashes = width[i] + (i > 0 ? 1 : 0) + (i < last ? 1 : 0);
+        out << string(dashes, '-');
+    }
+    out << "\n";
+    for (const auto& row : cells) line(row);
+
+    return out.str();
+}
