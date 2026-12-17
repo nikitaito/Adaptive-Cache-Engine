@@ -117,3 +117,17 @@ Workload MakeChangingHotSet(const GenParams& p) {
     }
     return w;
 }
+
+Workload MakeWorkload(const string& name, const GenParams& p) {
+    if (name == "hotset")   
+        return MakeHotSet(p);
+    if (name == "scan")     
+        return MakeScan(p);
+    if (name == "scanhot")  
+        return MakeScanWithHotSet(p);
+    if (name == "changing") 
+        return MakeChangingHotSet(p);
+    
+    
+    throw invalid_argument("unknown workload '" + name + "'");
+}
