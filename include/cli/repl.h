@@ -17,7 +17,6 @@ class Repl
 
         void PrintDisplay(std::ostream& out) const;
         void PrintStats(std::ostream& out) const;
-
     public:
         void Run(std::istream& in, std::ostream& out, bool prompt = false);
 
