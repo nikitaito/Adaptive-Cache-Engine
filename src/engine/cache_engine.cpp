@@ -104,5 +104,5 @@ AdaptiveParams CacheEngine::adaptive_params() const {
 }
 
 vector<pair<string, string>> CacheEngine::GetCacheData() const {
-    return active->snapshot();
+    return active_cache->snapshot();
 }
