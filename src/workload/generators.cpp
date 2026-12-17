@@ -46,3 +46,17 @@ uint64_t Rng::Next(uint64_t n) {
 size_t HotSetSize(size_t capacity) {
     return (3 * capacity + 3) / 4;  
 }
+
+Workload MakeHotSet(const GenParams& p) {
+    checkCapacity(p.capacity);
+    Rng rng(p.seed);
+    size_t hot = HotSetSize(p.capacity);
+    size_t cold = COLD_POOL_FACTOR * p.capacity;
+
+    Workload w;
+    w.reserve(p.length);
+    for (size_t i = 0; i < p.length; ++i) {
+        w.push_back(getOp(pickKey(rng, "H", hot, HOT_PERCENT, cold)));
+    }
+    return w;
+}
