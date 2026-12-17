@@ -50,3 +50,7 @@ void CacheEngine::SetMode(Mode m, optional<AdaptiveParams> p) {
 Mode CacheEngine::GetMode() const {
     return mode;
 }
+
+Policy CacheEngine::GetPolicy() const {
+    return active_cache->policy();
+}
