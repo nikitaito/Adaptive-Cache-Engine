@@ -23,6 +23,9 @@ size_t AdaptiveController::GetReceived() const{
     return getsSeen;
 }
 
+size_t AdaptiveController::WindowSize() const {
+    return window.size(); 
+}
 
 
 
