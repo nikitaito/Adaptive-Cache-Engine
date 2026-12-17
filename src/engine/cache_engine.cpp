@@ -56,7 +56,7 @@ Policy CacheEngine::GetPolicy() const {
 }
 
 GetResult CacheEngine::Get(const string& key) {
-    GetResult result = active->get(key);
+    GetResult result = active_cache->get(key);
     if (result.get_status == Get::HIT) ++stats.hits;
     else                               ++stats.misses;
 
@@ -64,8 +64,8 @@ GetResult CacheEngine::Get(const string& key) {
         controller->ReceiveGet(key);
         if (controller->Is_EvaluationTime()) {
             Policy best = controller->Evaluate();
-            if (best != active->policy()) {
-                switchPolicy(best);
+            if (best != active_cache->policy()) {
+                SwitchPolicy(best);
                 ++stats.switches;
             }
         }
