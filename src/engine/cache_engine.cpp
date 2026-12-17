@@ -91,5 +91,8 @@ Stats CacheEngine::GetState() const {
     return stats;
 }
 
+size_t CacheEngine::Capacity() const {
+    return cap;
+}
 
 
