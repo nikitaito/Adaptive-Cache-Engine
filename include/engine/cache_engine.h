@@ -20,6 +20,7 @@ class CacheEngine
         std::unique_ptr<AdaptiveController> controller;
         Stats stats;
         AdaptiveParams ADP_params;
+        void SwitchPolicy(Policy);
     public:
         CacheEngine(std::size_t);
         void SetMode(Mode, std::optional<AdaptiveParams> = std::nullopt);
