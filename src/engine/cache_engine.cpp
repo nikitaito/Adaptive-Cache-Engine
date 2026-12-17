@@ -82,3 +82,9 @@ PutResult CacheEngine::Put(const string& key, const string& value) {
 bool CacheEngine::Remove(const string& key) {
     return active_cache->remove(key);
 }
+
+void CacheEngine::Clear() {
+    active->clear();
+}
+
+
