@@ -30,3 +30,11 @@ string pad(const string& text, size_t width) {
 }
 
 } 
+
+optional<double> RunResult::HitRate() const {
+    size_t total = hits + misses;
+    if (total == 0) return nullopt;
+    return 100.0 * static_cast<double>(hits) / static_cast<double>(total);
+}
+
+
