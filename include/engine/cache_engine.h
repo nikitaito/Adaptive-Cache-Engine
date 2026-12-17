@@ -19,6 +19,7 @@ class CacheEngine
         Stats stats;
         AdaptiveParams ADP_params;
     public:
+        CacheEngine(std::size_t);
 };
 
 
