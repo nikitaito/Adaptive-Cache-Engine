@@ -31,4 +31,9 @@ AdaptiveParams AdaptiveController::GetParams() const {
     return params; 
 }
 
+bool AdaptiveController::Is_EvaluationTime() const {
+    return getsSeen >= params.window &&(getsSeen - params.window) % params.interval == 0;
+}
+
+
 
