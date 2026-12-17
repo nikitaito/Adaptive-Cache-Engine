@@ -21,4 +21,8 @@ struct RunResult {
     std::optional<double> HitRate() const; 
 };
 
+RunResult RunWorkload(CacheEngine& engine, const Workload& w, const std::string& name = "");
+std::vector<RunResult> Compare(const Workload& w, std::size_t capacity,AdaptiveParams params, const std::string& name = "");
+std::string FormatResults(const std::vector<RunResult>& rows);
+
 #endif // RUNNER_H
