@@ -60,3 +60,13 @@ Workload MakeHotSet(const GenParams& p) {
     }
     return w;
 }
+
+Workload MakeScan(const GenParams& p) {
+    checkCapacity(p.capacity);
+    Workload w;
+    w.reserve(p.length);
+    for (size_t i = 1; i <= p.length; ++i) {
+        w.push_back(getOp(to_string(i)));
+    }
+    return w;
+}
