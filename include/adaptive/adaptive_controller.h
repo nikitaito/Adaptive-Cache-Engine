@@ -26,6 +26,7 @@ class AdaptiveController {
         std::size_t GetReceived() const;
         std::size_t WindowSize() const; 
         AdaptiveParams GetParams() const;
+        bool Is_EvaluationTime() const;
 }; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
