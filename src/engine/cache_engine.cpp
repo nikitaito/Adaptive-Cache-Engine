@@ -72,3 +72,9 @@ GetResult CacheEngine::Get(const string& key) {
     }
     return result;
 }
+
+PutResult CacheEngine::Put(const string& key, const string& value) {
+    PutResult result = active_cache->put(key, value);
+    if (result.evictedKey.has_value()) ++stats.evictions;
+    return result;
+}
