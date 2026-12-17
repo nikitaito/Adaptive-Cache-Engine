@@ -33,7 +33,7 @@ class CacheEngine
         std::size_t Capacity() const;
         std::size_t Size() const;
         AdaptiveParams adaptive_params() const;
-
+        std::vector<std::pair<std::string, std::string>> GetCacheData() const;
         
 };
 
