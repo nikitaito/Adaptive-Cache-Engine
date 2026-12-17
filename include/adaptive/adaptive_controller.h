@@ -25,6 +25,7 @@ class AdaptiveController {
         void ReceiveGet(const std::string );
         std::size_t GetReceived() const;
         std::size_t WindowSize() const; 
+        const AdaptiveParams& GetParams() const;
 }; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
