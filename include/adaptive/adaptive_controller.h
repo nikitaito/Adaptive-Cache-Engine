@@ -28,6 +28,7 @@ class AdaptiveController {
         std::size_t WindowSize() const; 
         AdaptiveParams GetParams() const;
         bool Is_EvaluationTime() const;
+        Policy Evaluate(); 
 }; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
