@@ -34,3 +34,5 @@ string pickKey(Rng& rng, const string& prefix, size_t setSize, uint64_t percent,
 
 } 
 
+Rng::Rng(uint64_t seed) : engine(seed) {}
+
