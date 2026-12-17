@@ -28,6 +28,8 @@ class CacheEngine
         PutResult Put(const std::string&, const std::string&);
         bool Remove(const std::string&);
         void Clear(); 
+
+        Stats GetState() const;
         
 };
 
