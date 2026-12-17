@@ -11,14 +11,16 @@
 class Repl
 {
     private:
-        CacheEngine engine;   
+        std::optional<CacheEngine> engine;   
         std::uint64_t seed = 1;            
         bool Execute(const Command& command, std::ostream& out);
+
         void PrintDisplay(std::ostream& out) const;
         void PrintStats(std::ostream& out) const;
 
     public:
         void Run(std::istream& in, std::ostream& out, bool prompt = false);
+
         std::uint64_t GetSeed() const;
 };
 
