@@ -1,5 +1,5 @@
-#ifndef state
-#define state
+#ifndef STATE_H
+#define STATE_H
 #include <cstddef>
 
 struct Stats {
@@ -9,4 +9,4 @@ struct Stats {
     std::size_t switches = 0;
 };
 
-#endif // state
+#endif // STATE_H

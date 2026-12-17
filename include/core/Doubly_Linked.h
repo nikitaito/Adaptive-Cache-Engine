@@ -1,5 +1,5 @@
-#ifndef doubly
-#define doubly
+#ifndef DOUBLY_LINKED_H
+#define DOUBLY_LINKED_H
 
 #include <cstddef>
 #include <string>
@@ -31,4 +31,4 @@ class DoublyLinkedList {
 
 }; 
 
-#endif // doubly
+#endif // DOUBLY_LINKED_H
