@@ -95,4 +95,12 @@ size_t CacheEngine::Capacity() const {
     return cap;
 }
 
+size_t CacheEngine::Size() const {
+    return active_cache->size();
+}
+
+AdaptiveParams CacheEngine::adaptive_params() const {
+    return ADP_params;
+}
+
 
