@@ -23,6 +23,8 @@ class CacheEngine
         void SetMode(Mode, std::optional<AdaptiveParams> = std::nullopt);
         Mode GetMode() const;
         Policy GetPolicy() const; 
+
+        GetResult Get(const std::string&);
         
 };
 
