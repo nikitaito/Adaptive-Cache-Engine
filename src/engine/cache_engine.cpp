@@ -54,3 +54,21 @@ Mode CacheEngine::GetMode() const {
 Policy CacheEngine::GetPolicy() const {
     return active_cache->policy();
 }
+
+GetResult CacheEngine::Get(const string& key) {
+    GetResult result = active->get(key);
+    if (result.get_status == Get::HIT) ++stats.hits;
+    else                               ++stats.misses;
+
+    if (mode == Mode::ADAPTIVE) {
+        controller->ReceiveGet(key);
+        if (controller->Is_EvaluationTime()) {
+            Policy best = controller->Evaluate();
+            if (best != active->policy()) {
+                switchPolicy(best);
+                ++stats.switches;
+            }
+        }
+    }
+    return result;
+}
