@@ -11,6 +11,16 @@ struct AdaptiveParams {
     std::size_t interval = 25; //Default
 };
 
-class AdaptiveController {};   
+class AdaptiveController {
+    private:
+        RingBuffer window;          // last W GET keys (oldest -> newest)
+        FIFO shadowFifo;
+        LRU shadowLru;
+        AdaptiveParams params;
+        std::size_t getsSeen = 0; 
+ 
+    public:
+        
+}; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
