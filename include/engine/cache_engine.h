@@ -6,7 +6,7 @@
 #include "core/state.h"
 #include "core/FIFO.h"
 #include "core/LRU.h"
-
+#include <memory>
 #include <optional>
 
 enum class Mode {FIFO , LRU , ADAPTIVE};
