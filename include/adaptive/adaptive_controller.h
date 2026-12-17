@@ -23,6 +23,7 @@ class AdaptiveController {
     public:
         AdaptiveController(std::size_t , AdaptiveParams = AdaptiveParams{});
         void ReceiveGet(const std::string );
+        std::size_t GetReceived() const;
 
 }; 
 
