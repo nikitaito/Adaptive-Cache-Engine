@@ -3,3 +3,13 @@
 
 using namespace std;
 
+AdaptiveController::AdaptiveController(size_t capacity, AdaptiveParams p, Policy start): window(p.window),      
+      Fifo(capacity),
+      Lru(capacity),
+      params(p),
+      initial(start),
+      current(start) {
+    if (p.interval == 0) {
+        throw invalid_argument("AdaptiveController interval must be > 0");
+    }
+}
