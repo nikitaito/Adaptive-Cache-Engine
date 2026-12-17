@@ -92,3 +92,28 @@ Workload MakeScanWithHotSet(const GenParams& p) {
     }
     return w;
 }
+
+Workload MakeChangingHotSet(const GenParams& p) {
+    checkCapacity(p.capacity);
+    Rng rng(p.seed);
+    size_t hot = HotSetSize(p.capacity);
+    size_t cold = COLD_POOL_FACTOR * p.capacity;
+    uint64_t setPercent = 100 - NOISE_PERCENT;
+
+    size_t phase1 = p.length / 2;
+    size_t tail = min(hot, p.length - phase1);
+    size_t phase2 = p.length - phase1 - tail;
+
+    Workload w;
+    w.reserve(p.length);
+    for (size_t i = 0; i < phase1; ++i) {
+        w.push_back(getOp(pickKey(rng, "A", hot, setPercent, cold)));
+    }
+    for (size_t i = 0; i < phase2; ++i) {
+        w.push_back(getOp(pickKey(rng, "B", hot, setPercent, cold)));
+    }
+    for (size_t i = 1; i <= tail; ++i) {                
+        w.push_back(getOp(numbered("B", i)));
+    }
+    return w;
+}
