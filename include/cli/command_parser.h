@@ -8,6 +8,10 @@
 
 #include "engine/cache_engine.h" 
 
-
+enum class CommandType {
+    NONE,     
+    CREATE, PUT, GET, REMOVE, DISPLAY, STATS, MODE, CLEAR,
+    SEED, REPLAY, COMPARE, EXIT
+};
 
 #endif // COMMAND_PARSER_H
