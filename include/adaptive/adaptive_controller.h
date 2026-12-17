@@ -29,6 +29,7 @@ class AdaptiveController {
         AdaptiveParams GetParams() const;
         bool Is_EvaluationTime() const;
         Policy Evaluate(); 
+        void reset();
 }; 
 
 #endif // ADAPTIVE_CONTROLLER_HPP
