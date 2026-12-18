@@ -134,3 +134,18 @@ src/           implementations (+ main.cpp)
 tests/         Catch2 unit tests
 docs/images/   screenshots used in this README
 ```
+## Authors
+
+Built by two developers who kept the hot set warm and evicted a lot of sleep.
+
+| Author | GitHub |
+|---|---|
+| **Nikan** | [nikitaito](https://github.com/nikitaito) |
+| **Yusef** | [Yusef-20](https://github.com/Yusef-20) |
+
+```text
+cache> STATS
+Coffee hit rate: 100.00%
+Bugs evicted: all of them (we hope)
+Contributors: 2
+```
