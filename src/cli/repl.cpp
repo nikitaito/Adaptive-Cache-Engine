@@ -42,6 +42,8 @@ string hitRateText(const Stats& s) {
 
 const size_t DEFAULT_LENGTH = 2000;
 
+// REPLAY / COMPARE argument: a generator name (hotset, scan, scanhot, changing)
+// or the path of a workload file. `length` shortens a file or sets the generator length.
 Workload buildWorkload(const Command& c, size_t capacity, uint64_t seed) {
     string lower = c.workload;
     transform(lower.begin(), lower.end(), lower.begin(),
@@ -63,6 +65,22 @@ Workload buildWorkload(const Command& c, size_t capacity, uint64_t seed) {
 }
 
 const char* const NO_CACHE_MESSAGE = "ERROR: no cache. Use CREATE <capacity> first\n";
+const char* const NO_SEQUENCE_MESSAGE = "ERROR: no sequence. Use SEED <length> first\n";
+
+// REPLAY / COMPARE without a name use the sequence made by SEED.
+// Returns false (and prints nothing) when there is no such sequence.
+bool chooseWorkload(const Command& c, size_t capacity, uint64_t seed, const Workload& sequence,
+                    Workload& w, string& name) {
+    if (c.workload.empty()) {
+        if (sequence.empty()) return false;
+        w = sequence;
+        name = "sequence";
+        return true;
+    }
+    w = buildWorkload(c, capacity, seed);
+    name = c.workload;
+    return true;
+}
 
 } // namespace
 
@@ -104,9 +122,13 @@ bool Repl::Execute(const Command& c, ostream& out) {
             engine.emplace(c.capacity);              // new empty cache, stats back to zero
             out << "OK  (capacity " << c.capacity << ")\n";
             return true;
-        case CommandType::SEED:
-            seed = c.seed;
-            out << "OK  (seed " << seed << ")\n";
+        case CommandType::SAVE:
+            if (sequence.empty()) {
+                out << NO_SEQUENCE_MESSAGE;
+                return true;
+            }
+            SaveWorkload(c.path, sequence, sequenceHeader);
+            out << "OK  (saved " << sequence.size() << " requests to " << c.path << ")\n";
             return true;
         default:
             break;
@@ -150,14 +172,39 @@ bool Repl::Execute(const Command& c, ostream& out) {
             e.Clear();
             out << "OK\n";
             break;
+        case CommandType::SEED: {
+            GenParams p;
+            p.capacity = e.Capacity();
+            p.length = c.length.value();
+            p.seed = c.seed.value_or(seed);
+            Workload generated = MakeRandomSequence(p);          // may throw (length too big)
+
+            sequence = generated;
+            seed = p.seed;
+            sequenceHeader = "type=random capacity=" + to_string(p.capacity) +
+                             " length=" + to_string(p.length) + " seed=" + to_string(p.seed);
+            out << "OK  (generated " << p.length << " random requests, keys A.."
+                << LetterKey(RandomKeyCount(p.capacity) - 1) << ", seed " << seed << ")\n";
+            break;
+        }
         case CommandType::REPLAY: {
-            Workload w = buildWorkload(c, e.Capacity(), seed);
-            out << FormatResults({RunWorkload(e, w, c.workload)});      // runs on the current cache
+            Workload w;
+            string name;
+            if (!chooseWorkload(c, e.Capacity(), seed, sequence, w, name)) {
+                out << NO_SEQUENCE_MESSAGE;
+                break;
+            }
+            out << FormatResults({RunWorkload(e, w, name)});          // runs on the current cache
             break;
         }
         case CommandType::COMPARE: {
-            Workload w = buildWorkload(c, e.Capacity(), seed);
-            out << FormatResults(Compare(w, e.Capacity(), e.adaptive_params(), c.workload));   // fresh caches
+            Workload w;
+            string name;
+            if (!chooseWorkload(c, e.Capacity(), seed, sequence, w, name)) {
+                out << NO_SEQUENCE_MESSAGE;
+                break;
+            }
+            out << FormatResults(Compare(w, e.Capacity(), e.adaptive_params(), name));   // fresh caches
             break;
         }
         default:

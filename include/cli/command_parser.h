@@ -11,7 +11,7 @@
 enum class CommandType {
     NONE,     
     CREATE, PUT, GET, REMOVE, DISPLAY, STATS, MODE, CLEAR,
-    SEED, REPLAY, COMPARE, EXIT
+    SEED, SAVE, REPLAY, COMPARE, EXIT
 };
 
 
@@ -22,7 +22,9 @@ struct Command {
     std::string value;                        
     Mode mode = Mode::FIFO;                    
     std::optional<AdaptiveParams> adaptive;    
-    std::uint64_t seed = 0;                    
+    std::optional<std::uint64_t> seed;         // SEED: optional second argument
+    std::string path;                          // SAVE: file path
+    
     std::string workload;                      
     std::optional<std::size_t> length;        
 };

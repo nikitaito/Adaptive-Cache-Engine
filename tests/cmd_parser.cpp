@@ -165,22 +165,54 @@ TEST_CASE("CommandParser: MODE rejects invalid input") {
 
 // ---------- SEED ----------
 
-TEST_CASE("CommandParser: SEED takes a non-negative integer") {
-    Command c = ok("SEED 42");
-    REQUIRE(c.type == CommandType::SEED);
-    REQUIRE(c.seed == 42);
+TEST_CASE("CommandParser: SEED takes a length and an optional seed") {
+    Command a = ok("SEED 100");
+    REQUIRE(a.type == CommandType::SEED);
+    REQUIRE(a.length == 100);
+    REQUIRE_FALSE(a.seed.has_value());
 
-    REQUIRE(ok("SEED 0").seed == 0);
-    REQUIRE(ok("SEED 18446744073709551615").seed == 18446744073709551615ULL);
+    Command b = ok("SEED 100 42");
+    REQUIRE(b.length == 100);
+    REQUIRE(b.seed == 42);
 
+    REQUIRE(ok("SEED 5 0").seed == 0);
+    REQUIRE(ok("seed 5 18446744073709551615").seed == 18446744073709551615ULL);
+}
+
+TEST_CASE("CommandParser: SEED rejects invalid input") {
     bad("SEED");
+    bad("SEED 0");
     bad("SEED -1");
     bad("SEED abc");
-    bad("SEED 1 2");
-    bad("SEED 18446744073709551616");   // one more than the maximum
+    bad("SEED 1 2 3");
+    bad("SEED 10 -1");
+    bad("SEED 10 abc");
+    bad("SEED 10 18446744073709551616");   // one more than the maximum
+}
+
+// ---------- SAVE ----------
+
+TEST_CASE("CommandParser: SAVE takes one path") {
+    Command c = ok("SAVE out/my_sequence.txt");
+    REQUIRE(c.type == CommandType::SAVE);
+    REQUIRE(c.path == "out/my_sequence.txt");
+
+    bad("SAVE");
+    bad("SAVE a.txt b.txt");
 }
 
 // ---------- REPLAY / COMPARE ----------
+
+TEST_CASE("CommandParser: REPLAY and COMPARE without arguments use the SEED sequence") {
+    Command r = ok("REPLAY");
+    REQUIRE(r.type == CommandType::REPLAY);
+    REQUIRE(r.workload.empty());
+    REQUIRE_FALSE(r.length.has_value());
+
+    Command c = ok("compare");
+    REQUIRE(c.type == CommandType::COMPARE);
+    REQUIRE(c.workload.empty());
+}
 
 TEST_CASE("CommandParser: REPLAY and COMPARE take a workload and an optional length") {
     for (const char* word : {"REPLAY", "COMPARE"}) {
@@ -202,7 +234,6 @@ TEST_CASE("CommandParser: REPLAY and COMPARE take a workload and an optional len
 
 TEST_CASE("CommandParser: REPLAY and COMPARE reject invalid input") {
     for (const char* word : {"REPLAY", "COMPARE"}) {
-        bad(std::string(word));
         bad(std::string(word) + " hotset 0");
         bad(std::string(word) + " hotset abc");
         bad(std::string(word) + " hotset -5");

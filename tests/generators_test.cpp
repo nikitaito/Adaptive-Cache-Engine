@@ -250,3 +250,82 @@ TEST_CASE("MakeWorkload: unknown name is rejected") {
     REQUIRE_THROWS_AS(MakeWorkload("zipf", GenParams{}), std::invalid_argument);
     REQUIRE_THROWS_AS(MakeWorkload("", GenParams{}), std::invalid_argument);
 }
+// ----------------------------------------------------- random sequence
+
+TEST_CASE("LetterKey: A..Z, then AA, AB, ...") {
+    REQUIRE(LetterKey(0) == "A");
+    REQUIRE(LetterKey(1) == "B");
+    REQUIRE(LetterKey(25) == "Z");
+    REQUIRE(LetterKey(26) == "AA");
+    REQUIRE(LetterKey(27) == "AB");
+    REQUIRE(LetterKey(51) == "AZ");
+    REQUIRE(LetterKey(52) == "BA");
+    REQUIRE(LetterKey(701) == "ZZ");
+    REQUIRE(LetterKey(702) == "AAA");
+}
+
+TEST_CASE("RandomKeyCount is twice the capacity") {
+    REQUIRE(RandomKeyCount(1) == 2);
+    REQUIRE(RandomKeyCount(8) == 16);
+}
+
+TEST_CASE("RandomSequence: exact length and reproducible") {
+    Workload a = MakeRandomSequence(GenParams{8, 500, 1});
+    Workload b = MakeRandomSequence(GenParams{8, 500, 1});
+    Workload c = MakeRandomSequence(GenParams{8, 500, 2});
+
+    REQUIRE(a.size() == 500);
+    REQUIRE(sameKeys(a, b));
+    REQUIRE_FALSE(sameKeys(a, c));
+    REQUIRE(MakeRandomSequence(GenParams{8, 0, 1}).empty());
+}
+
+TEST_CASE("RandomSequence: keys are A.. up to twice the capacity and all of them appear") {
+    Workload w = MakeRandomSequence(GenParams{8, 2000, 1});     // keys A..P
+
+    std::set<std::string> keys;
+    for (const Op& op : w) keys.insert(op.key);
+
+    REQUIRE(keys.size() == 16);
+    REQUIRE(keys.count("A") == 1);
+    REQUIRE(keys.count("P") == 1);
+    REQUIRE(keys.count("Q") == 0);
+}
+
+TEST_CASE("RandomSequence: a mix of GET, PUT and REMOVE (about 70/25/5)") {
+    Workload w = MakeRandomSequence(GenParams{8, 2000, 1});
+
+    std::size_t gets = 0, puts = 0, removes = 0;
+    for (const Op& op : w) {
+        if (op.type == OpType::GET) ++gets;
+        else if (op.type == OpType::PUT) ++puts;
+        else ++removes;
+    }
+    REQUIRE(gets > 1300);      REQUIRE(gets < 1500);       // 70% of 2000 = 1400
+    REQUIRE(puts > 400);       REQUIRE(puts < 600);        // 25% = 500
+    REQUIRE(removes > 40);     REQUIRE(removes < 160);     // 5%  = 100
+}
+
+TEST_CASE("RandomSequence: PUT values are the request number, without spaces") {
+    Workload w = MakeRandomSequence(GenParams{8, 300, 1});
+    for (std::size_t i = 0; i < w.size(); ++i) {
+        if (w[i].type == OpType::PUT) {
+            REQUIRE(w[i].value == std::to_string(i + 1));
+        } else {
+            REQUIRE(w[i].value.empty());
+        }
+    }
+}
+
+TEST_CASE("RandomSequence: capacity 1 uses keys A and B only") {
+    Workload w = MakeRandomSequence(GenParams{1, 200, 3});
+    for (const Op& op : w) {
+        REQUIRE((op.key == "A" || op.key == "B"));
+    }
+}
+
+TEST_CASE("RandomSequence: invalid parameters are rejected") {
+    REQUIRE_THROWS_AS(MakeRandomSequence(GenParams{0, 10, 1}), std::invalid_argument);
+    REQUIRE_NOTHROW(MakeRandomSequence(GenParams{8, MAX_RANDOM_LENGTH, 1}));
+    REQUIRE_THROWS_AS(MakeRandomSequence(GenParams{8, MAX_RANDOM_LENGTH + 1, 1}), std::invalid_argument);
+}

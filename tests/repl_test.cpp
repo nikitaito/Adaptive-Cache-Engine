@@ -147,15 +147,28 @@ TEST_CASE("Repl: ADAPTIVE switches policy and STATS reports it") {
     REQUIRE(contains(out, "Window W=5  Interval E=100\n"));
 }
 
-TEST_CASE("Repl: SEED is stored") {
-    std::istringstream in("SEED 42\n");
+TEST_CASE("Repl: SEED generates a random sequence and remembers the seed") {
+    std::istringstream in("CREATE 8\nSEED 100 42\n");
     std::ostringstream out;
     Repl repl;
     REQUIRE(repl.GetSeed() == 1);          // default
     repl.Run(in, out);
 
-    REQUIRE(contains(out.str(), "OK  (seed 42)\n"));
+    REQUIRE(out.str() ==
+            "OK  (capacity 8)\n"
+            "OK  (generated 100 random requests, keys A..P, seed 42)\n");
     REQUIRE(repl.GetSeed() == 42);
+}
+
+TEST_CASE("Repl: SEED without a seed keeps the current one") {
+    std::istringstream in("CREATE 4\nSEED 10\nSEED 10 7\nSEED 10\n");
+    std::ostringstream out;
+    Repl repl;
+    repl.Run(in, out);
+
+    REQUIRE(contains(out.str(), "OK  (generated 10 random requests, keys A..H, seed 1)\n"));
+    REQUIRE(contains(out.str(), "OK  (generated 10 random requests, keys A..H, seed 7)\n"));
+    REQUIRE(repl.GetSeed() == 7);
 }
 
 TEST_CASE("Repl: blank lines are ignored and EXIT stops the loop") {

@@ -103,11 +103,13 @@ ParseResult parseMode(const vector<string>& args) {
 }
 
 ParseResult parseWorkloadCommand(CommandType type, const string& name, const vector<string>& args) {
-    if (args.empty() || args.size() > 2) {
-        return fail("usage: " + name + " <workload> [length]");
+    if (args.size() > 2) {
+        return fail("usage: " + name + " [<workload> [length]]");
     }
     Command c;
     c.type = type;
+    if (args.empty()) return success(c);               // no name: use the sequence made by SEED
+
     c.workload = args[0];
     if (args.size() == 2) {
         size_t length = 0;
@@ -192,12 +194,31 @@ ParseResult CommandParser::Parse(const string& line) {
         return parseMode(args);
     
     if (name == "SEED") {
-        if (args.size() != 1) return fail("usage: SEED <value>");
+        if (args.empty() || args.size() > 2) return fail("usage: SEED <length> [seed]");
         Command c;
         c.type = CommandType::SEED;
-        if (!parseUnsigned(args[0], c.seed)) {
-            return fail("seed must be a non-negative integer (got '" + args[0] + "')");
+
+        size_t length = 0;
+        if (!parsePositive(args[0], length)) {
+            return fail("length must be a positive integer (got '" + args[0] + "')");
         }
+        c.length = length;
+
+        if (args.size() == 2) {
+            uint64_t seed = 0;
+            if (!parseUnsigned(args[1], seed)) {
+                return fail("seed must be a non-negative integer (got '" + args[1] + "')");
+            }
+            c.seed = seed;
+        }
+        return success(c);
+    }
+
+    if (name == "SAVE") {
+        if (args.size() != 1) return fail("usage: SAVE <path>");
+        Command c;
+        c.type = CommandType::SAVE;
+        c.path = args[0];
         return success(c);
     }
 
@@ -208,5 +229,5 @@ ParseResult CommandParser::Parse(const string& line) {
         return parseWorkloadCommand(CommandType::COMPARE, name, args);
 
     return fail("unknown command '" + word + "' (valid: CREATE, PUT, GET, REMOVE, DISPLAY, STATS, "
-                "MODE, CLEAR, SEED, REPLAY, COMPARE, EXIT)");
+                "MODE, CLEAR, SEED, SAVE, REPLAY, COMPARE, EXIT)");
 }
