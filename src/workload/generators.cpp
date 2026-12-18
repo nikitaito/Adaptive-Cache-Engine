@@ -7,9 +7,9 @@ using namespace std;
 
 namespace {
 
-const uint64_t HOT_PERCENT = 80;      
-const uint64_t NOISE_PERCENT = 10;   
-const size_t COLD_POOL_FACTOR = 10;   
+const uint64_t HOT_PERCENT = 80;      // HotSet: share of requests that hit the hot set
+const uint64_t NOISE_PERCENT = 10;    // ChangingHotSet: share of cold requests
+const size_t COLD_POOL_FACTOR = 10;   // cold pool = 10 * capacity keys
 
 void checkCapacity(size_t capacity) {
     if (capacity == 0) {
@@ -25,6 +25,8 @@ string numbered(const string& prefix, uint64_t index) {
     return prefix + to_string(index);
 }
 
+// One request: from `prefix` set (size n) with probability `percent`,
+// otherwise from the cold pool.
 string pickKey(Rng& rng, const string& prefix, size_t setSize, uint64_t percent, size_t coldPool) {
     if (rng.Next(100) < percent) {
         return numbered(prefix, rng.Next(setSize) + 1);
@@ -32,7 +34,7 @@ string pickKey(Rng& rng, const string& prefix, size_t setSize, uint64_t percent,
     return numbered("C", rng.Next(coldPool) + 1);
 }
 
-} 
+} // namespace
 
 Rng::Rng(uint64_t seed) : engine(seed) {}
 
@@ -44,7 +46,7 @@ uint64_t Rng::Next(uint64_t n) {
 }
 
 size_t HotSetSize(size_t capacity) {
-    return (3 * capacity + 3) / 4;  
+    return (3 * capacity + 3) / 4;    // ceil(0.75 * capacity) in integers
 }
 
 Workload MakeHotSet(const GenParams& p) {
@@ -81,13 +83,13 @@ Workload MakeScanWithHotSet(const GenParams& p) {
 
     Workload w;
     w.reserve(p.length);
-    for (int round = 0; round < 2; ++round) {          
+    for (int round = 0; round < 2; ++round) {            // warm-up
         for (size_t i = 1; i <= hot; ++i) w.push_back(getOp(numbered("H", i)));
     }
-    for (size_t i = 1; i <= scanLength; ++i) {          
+    for (size_t i = 1; i <= scanLength; ++i) {           // one-time keys
         w.push_back(getOp(to_string(i)));
     }
-    for (size_t i = 1; i <= hot; ++i) {                  
+    for (size_t i = 1; i <= hot; ++i) {                  // is the hot set still there?
         w.push_back(getOp(numbered("H", i)));
     }
     return w;
@@ -112,22 +114,20 @@ Workload MakeChangingHotSet(const GenParams& p) {
     for (size_t i = 0; i < phase2; ++i) {
         w.push_back(getOp(pickKey(rng, "B", hot, setPercent, cold)));
     }
-    for (size_t i = 1; i <= tail; ++i) {                
+    for (size_t i = 1; i <= tail; ++i) {                 // final round over set B
         w.push_back(getOp(numbered("B", i)));
     }
     return w;
 }
 
+bool IsWorkloadName(const string& name) {
+    return name == "hotset" || name == "scan" || name == "scanhot" || name == "changing";
+}
+
 Workload MakeWorkload(const string& name, const GenParams& p) {
-    if (name == "hotset")   
-        return MakeHotSet(p);
-    if (name == "scan")     
-        return MakeScan(p);
-    if (name == "scanhot")  
-        return MakeScanWithHotSet(p);
-    if (name == "changing") 
-        return MakeChangingHotSet(p);
-    
-    
+    if (name == "hotset")   return MakeHotSet(p);
+    if (name == "scan")     return MakeScan(p);
+    if (name == "scanhot")  return MakeScanWithHotSet(p);
+    if (name == "changing") return MakeChangingHotSet(p);
     throw invalid_argument("unknown workload '" + name + "'");
 }

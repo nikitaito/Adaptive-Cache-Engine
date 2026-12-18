@@ -15,6 +15,8 @@ class Rng
 
     public:
         explicit Rng(std::uint64_t seed);
+
+        // Returns a number in [0, n). Throws std::invalid_argument if n == 0.
         std::uint64_t Next(std::uint64_t n);
 };
 
@@ -29,6 +31,7 @@ Workload MakeScan(const GenParams& p);
 Workload MakeScanWithHotSet(const GenParams& p);
 Workload MakeChangingHotSet(const GenParams& p);
 Workload MakeWorkload(const std::string& name, const GenParams& p);
+bool IsWorkloadName(const std::string& name);
 std::size_t HotSetSize(std::size_t capacity);
 
 #endif // GENERATORS_H

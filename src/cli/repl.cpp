@@ -42,8 +42,6 @@ string hitRateText(const Stats& s) {
 
 const size_t DEFAULT_LENGTH = 2000;
 
-// REPLAY / COMPARE argument: a generator name (hotset, scan, scanhot, changing)
-// or the path of a workload file. `length` shortens a file or sets the generator length.
 Workload buildWorkload(const Command& c, size_t capacity, uint64_t seed) {
     string lower = c.workload;
     transform(lower.begin(), lower.end(), lower.begin(),
