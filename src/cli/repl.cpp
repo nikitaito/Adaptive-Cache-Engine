@@ -1,9 +1,14 @@
+#include <algorithm>
+#include <cctype>
 #include <exception>
 #include <iomanip>
 #include <sstream>
 #include <string>
 
 #include "cli/repl.h"
+#include "workload/generators.h"
+#include "workload/runner.h"
+#include "workload/workload_io.h"
 
 using namespace std;
 
@@ -33,6 +38,30 @@ string hitRateText(const Stats& s) {
     ostringstream text;
     text << fixed << setprecision(2) << (100.0 * static_cast<double>(s.hits) / static_cast<double>(total)) << "%";
     return text.str();
+}
+
+const size_t DEFAULT_LENGTH = 2000;
+
+// REPLAY / COMPARE argument: a generator name (hotset, scan, scanhot, changing)
+// or the path of a workload file. `length` shortens a file or sets the generator length.
+Workload buildWorkload(const Command& c, size_t capacity, uint64_t seed) {
+    string lower = c.workload;
+    transform(lower.begin(), lower.end(), lower.begin(),
+              [](unsigned char ch) { return static_cast<char>(tolower(ch)); });
+
+    if (IsWorkloadName(lower)) {
+        GenParams p;
+        p.capacity = capacity;
+        p.length = c.length.value_or(DEFAULT_LENGTH);
+        p.seed = seed;
+        return MakeWorkload(lower, p);
+    }
+
+    Workload w = LoadWorkload(c.workload);
+    if (c.length.has_value() && *c.length < w.size()) {
+        w.erase(w.begin() + static_cast<Workload::difference_type>(*c.length), w.end());
+    }
+    return w;
 }
 
 const char* const NO_CACHE_MESSAGE = "ERROR: no cache. Use CREATE <capacity> first\n";
@@ -123,10 +152,16 @@ bool Repl::Execute(const Command& c, ostream& out) {
             e.Clear();
             out << "OK\n";
             break;
-        case CommandType::REPLAY:
-        case CommandType::COMPARE:
-            out << "ERROR: this command is not implemented yet\n";   // Runner comes next
+        case CommandType::REPLAY: {
+            Workload w = buildWorkload(c, e.Capacity(), seed);
+            out << FormatResults({RunWorkload(e, w, c.workload)});      // runs on the current cache
             break;
+        }
+        case CommandType::COMPARE: {
+            Workload w = buildWorkload(c, e.Capacity(), seed);
+            out << FormatResults(Compare(w, e.Capacity(), e.adaptive_params(), c.workload));   // fresh caches
+            break;
+        }
         default:
             break;
     }
